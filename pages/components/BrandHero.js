@@ -16,7 +16,7 @@ import {
     EffectCoverflow,
 } from "swiper/modules";
 
-// import SnowFall from "./SnowFall";
+import SnowFall from "./SnowFall";
 
 
 export default function BrandHero() {
@@ -134,7 +134,7 @@ export default function BrandHero() {
             {/* <section className=""> */}
             {/* Snowfall Background */}
             <div className="relative w-full" style={{ zIndex: 1 }}>
-                {/* <SnowFall /> */}
+                <SnowFall />
                 <div className="container max-w-screen-xl mx-4 pt-14 md:mx-auto tablet-margin-banner brand-hero-section">
                     <div className="brand-hero-grid grid justify-between grid-cols-1 text-left sm:gap-8 md:grid-cols-2 md:items-center md:gap-8 md:py-30">
                         <div className="brand-hero-copy mb-4">
@@ -351,21 +351,9 @@ export default function BrandHero() {
 
 
                         <div className="brand-hero-form-column">
-                            <div className="brand-hero-form-card relative w-full px-8 py-8 bg-gray-400 bg-opacity-50 border-gray-100 md:px-7 md:py-7 rounded-2xl bg-clip-padding backdrop-filter backdrop-blur-sm">
-                                {/* <Image
-                                    className="text-center header-form-off-badge"
-                                    src={"/brand-img/christmas-tag.png"}
-                                    width={140}
-                                    height={180}
-                                    loading="lazy"
-                                ></Image>
-                                <Image
-                                    className="text-center christmas-cap-form"
-                                    src={"/brand-img/christmas-cap.png"}
-                                    width={300}
-                                    height={300}
-                                    loading="lazy"
-                                ></Image> */}
+                            <div className="home-christmas-form brand-hero-form-card relative w-full px-8 py-8 bg-gray-400 bg-opacity-50 border-gray-100 md:px-7 md:py-7 rounded-2xl bg-clip-padding backdrop-filter backdrop-blur-sm">
+                                <Image alt="" aria-hidden="true" className="header-form-off-badge" src="/brand-img/christmas-tag.png" width={140} height={180} />
+                                <Image alt="" aria-hidden="true" className="christmas-cap-form" src="/brand-img/christmas-cap.png" width={300} height={300} />
                                 {/* <div className="text-start">
                                     <h4 className="text-2xl font-bold text-white font-poppins md:text-3xl christmas-banner-title">
                                         Avail Discount
@@ -379,9 +367,9 @@ export default function BrandHero() {
                                 <div className="text-start">
                                     <h4 className="font-poppins text-white text-2xl md:text-3xl font-bold christmas-banner-title">Let’s Talk About Your Project!</h4>
                                     <h5 className="font-poppins text-white text-sm mb-3">Have a book idea? finished your manuscript? or have questions about publishing? Tell us a little about your project and what you need help with. Our team will get in touch and guide you through the next steps.</h5></div>
-                                <div className="">
-                                    <div className="relative w-full col-span-2">
-                                        <form className="flex flex-col items-start justify-start gap-3 mb-16" onSubmit={handleSubmit}>
+                                <div className="home-christmas-form-grid">
+                                    <div className="relative w-full min-w-0">
+                                        <form className="flex flex-col items-start justify-start gap-3" onSubmit={handleSubmit}>
                                             <div className="grid gap-3 md:grid-cols-2 w-full">
                                                 <div className="relative w-full">
                                                     <input
@@ -447,15 +435,9 @@ export default function BrandHero() {
 
                                         </form>
                                     </div>
-                                    {/* <div className="flex items-center justify-center col-span-1">
-                                        <Image
-                                            className="text-center christmas-banner-img"
-                                            src={"/brand-img/crishtmis-img.png"}
-                                            width={250}
-                                            height={500}
-                                            loading="lazy"
-                                        ></Image>
-                                    </div> */}
+                                    <div className="home-christmas-art" aria-hidden="true">
+                                        <Image alt="" className="christmas-banner-img" src="/brand-img/crishtmis-img.png" width={250} height={500} />
+                                    </div>
                                 </div>
                             </div>
                         </div>

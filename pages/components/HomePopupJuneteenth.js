@@ -3,9 +3,9 @@ import { useRouter } from "next/router";
 import { Fragment, useEffect, useState } from "react";
 import useHubspotForm from "/hooks/hubspot";
 
-const THANKSGIVING_OFFER_END = new Date("2026-11-27T00:00:00-08:00").getTime();
+const CHRISTMAS_OFFER_END = new Date("2026-12-25T00:00:00-08:00").getTime();
 const getRemainingOfferSeconds = () =>
-  Math.max(0, Math.floor((THANKSGIVING_OFFER_END - Date.now()) / 1000));
+  Math.max(0, Math.floor((CHRISTMAS_OFFER_END - Date.now()) / 1000));
 
 export default function HomePopupJuneteenth() {
   const router = useRouter();
@@ -109,71 +109,94 @@ export default function HomePopupJuneteenth() {
 
   return (
     <>
+      <button type="button" className="christmas-offer-widget" onClick={() => setIsOpen(true)} aria-label="Open Christmas offer: 50 percent off" aria-haspopup="dialog">
+        <span className="christmas-offer-lights" aria-hidden="true" />
+        <span className="christmas-offer-badge"><strong>50%</strong><small>OFF</small></span>
+        <img className="christmas-offer-hat" src="/brand-img/christmas-cap.png" alt="" aria-hidden="true" />
+        <span className="christmas-offer-details">
+          <strong>Christmas Offer</strong>
+          <span className="christmas-offer-timer" aria-live="off">{countdownParts[0]}D : {countdownParts[1]}H : {countdownParts[2]}M : {countdownParts[3]}S</span>
+        </span>
+        <img className="christmas-offer-tree" src="/brand-img/crishtmis-img.png" alt="" aria-hidden="true" />
+      </button>
       {isOpen && (
         <section className="hnlp-overlay" role="dialog" aria-modal="true" aria-labelledby="hnlp-title">
           <div className="hnlp-modal">
             <div className="hnlp-form-column">
-            <div className="hnlp-content">
-              <h2 id="hnlp-title">Have a Book Idea You've Been Meaning to Write? Save 30% This <span className="hnlp-title-highlight">Thanksgiving!</span></h2>
-              <p className="hnlp-copy">If writing your book has been on your mind for a while, here's a little reason to get started. We're offering <strong>30% OFF</strong> our book writing services this Thanksgiving. Whether you have an idea, a few notes, or a story that needs help taking shape, we're here to help you put it into words and turn it into a book.</p>
-            <div className="hnlp-countdown" role="timer" aria-live="off" aria-label="Limited time offer countdown">
-              <span className="hnlp-countdown-label">OFFER ENDS</span>
-              <div className="hnlp-countdown-digits">
-                {[["days", "Days"], ["hours", "Hours"], ["minutes", "Mins"], ["seconds", "Secs"]].map(([key, label], index) => (
-                  <Fragment key={key}>
-                    {index > 0 && <span className="hnlp-countdown-colon" aria-hidden="true">:</span>}
-                    <span className="hnlp-countdown-unit"><strong>{countdownParts[["days", "hours", "minutes", "seconds"].indexOf(key)]}</strong><small>{label}</small></span>
-                  </Fragment>
-                ))}
+              <div className="hnlp-content">
+                <h2 id="hnlp-title">Got a Book in Mind? We’ve Got a Little <span className="hnlp-title-highlight">Christmas</span> Surprise for You!</h2>
+                <p className="hnlp-copy">That book you’ve been thinking about writing might be closer than you think. Whether you’re starting with an idea or already have a few chapters written, you can enjoy <strong>50% OFF</strong> our book writing services this Christmas. Consider it our little holiday treat!</p>
+                <div className="hnlp-countdown" role="timer" aria-live="off" aria-label="Limited time offer countdown">
+                  <span className="hnlp-countdown-label">OFFER ENDS</span>
+                  <div className="hnlp-countdown-digits">
+                    {[["days", "Days"], ["hours", "Hours"], ["minutes", "Mins"], ["seconds", "Secs"]].map(([key, label], index) => (
+                      <Fragment key={key}>
+                        {index > 0 && <span className="hnlp-countdown-colon" aria-hidden="true">:</span>}
+                        <span className="hnlp-countdown-unit"><strong>{countdownParts[["days", "hours", "minutes", "seconds"].indexOf(key)]}</strong><small>{label}</small></span>
+                      </Fragment>
+                    ))}
+                  </div>
+                </div>
+                <form className="hnlp-form" onSubmit={handleSubmit}>
+                  <label className="hnlp-field">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4" /><path d="M3 22v-2a9 7 0 0 1 18 0v2Z" /></svg>
+                    <input aria-label="Full Name" name="fullName" value={form.fullName} onChange={handleChange} placeholder="Full Name*" required />
+                  </label>
+                  <label className="hnlp-field">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="1" /><path d="m2 5 10 8L22 5" /></svg>
+                    <input aria-label="Email Address" type="text" name="email" value={form.email} onChange={handleChange} placeholder="Email Address*" required />
+                  </label>
+                  <div className="hnlp-phone">
+                    <input type="text" className="hnlp-phone-input" aria-label="Phone Number" name="phoneNumber" value={form.phoneNumber} onChange={handleChange} placeholder="Phone Number" required />
+                    {phoneError && <p className="hnlp-error" role="alert">{phoneError}</p>}
+                  </div>
+                  <label className="hnlp-field hnlp-message">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5C9 2 5 2 2 4v17c3-2 7-2 10 0 3-2 7-2 10 0V4c-3-2-7-2-10 1Zm0 0v16" /></svg>
+                    <textarea aria-label="Manuscript / Project Details" name="message" value={form.message} onChange={handleChange} placeholder="Manuscript / Project Details*" rows={3} required />
+                  </label>
+                  <button className="hnlp-submit" type="submit" disabled={isSubmitting}>{isSubmitting ? "Submitting..." : "CLAIM MY 50% DISCOUNT"} <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7M3 12h13" /></svg></button>
+                  {showSuccess && (
+                    <div className="hnlp-success" role="status" aria-live="polite"><strong>Thank you!</strong> Your request has been submitted successfully.</div>
+                  )}
+                </form>
               </div>
             </div>
-              <form className="hnlp-form" onSubmit={handleSubmit}>
-                <label className="hnlp-field">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4" /><path d="M3 22v-2a9 7 0 0 1 18 0v2Z" /></svg>
-                  <input aria-label="Full Name" name="fullName" value={form.fullName} onChange={handleChange} placeholder="Full Name*" required />
-                </label>
-                <label className="hnlp-field">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="1" /><path d="m2 5 10 8L22 5" /></svg>
-                  <input aria-label="Email Address" type="text" name="email" value={form.email} onChange={handleChange} placeholder="Email Address*" required />
-                </label>
-                <div className="hnlp-phone">
-                  <input type="text" className="hnlp-phone-input" aria-label="Phone Number" name="phoneNumber" value={form.phoneNumber} onChange={handleChange} placeholder="Phone Number" required />
-                  {phoneError && <p className="hnlp-error" role="alert">{phoneError}</p>}
-                </div>
-                <label className="hnlp-field hnlp-message">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5C9 2 5 2 2 4v17c3-2 7-2 10 0 3-2 7-2 10 0V4c-3-2-7-2-10 1Zm0 0v16" /></svg>
-                  <textarea aria-label="Manuscript / Project Details" name="message" value={form.message} onChange={handleChange} placeholder="Manuscript / Project Details*" rows={3} required />
-                </label>
-                <button className="hnlp-submit" type="submit" disabled={isSubmitting}>{isSubmitting ? "Submitting..." : "CLAIM MY 30% DISCOUNT"} <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7M3 12h13" /></svg></button>
-                {showSuccess && (
-                  <div className="hnlp-success" role="status" aria-live="polite"><strong>Thank you!</strong> Your request has been submitted successfully.</div>
-                )}
-              </form>
-            </div>
-            </div>
-            <div className="hnlp-art"><img src="/brand-img/THANKSGIVING.png" width="468" height="666" alt="Thanksgiving special: get 30% off publishing" fetchPriority="high" /></div>
+            <div className="hnlp-art"><img src="/images/CHRISTMAS-POPUP.jpg" width="468" height="666" alt="Christmas special: get 50% off book writing services" fetchPriority="high" /></div>
             <button type="button" className="hnlp-close" onClick={() => setIsOpen(false)} aria-label="Close popup"><span /><span /></button>
           </div>
           <button type="button" className="hnlp-mobile-close" onClick={() => setIsOpen(false)} aria-label="Close popup">&times;</button>
         </section>
       )}
       <style jsx>{`
+        .christmas-offer-widget { position: fixed; bottom: 18px; left: 15px; z-index: 1000; display: flex; align-items: center; gap: 12px; width: 310px; max-width: calc(100vw - 30px); height: 82px; padding: 12px 78px 10px 12px; border: 1px solid #c9b86e; border-radius: 16px; background: linear-gradient(110deg, #244c3b, #103a2f); box-shadow: inset 0 0 0 4px #ffffff12, 0 6px 24px #0006; text-align: left; cursor: pointer; }
+        .christmas-offer-widget:hover { filter: brightness(1.1); }
+        .christmas-offer-widget:focus-visible { outline: 3px solid #ffe18a; outline-offset: 5px; }
+        .christmas-offer-lights { position: absolute; top: 5px; left: 54px; right: 16px; height: 3px; background: repeating-linear-gradient(90deg, transparent 0 16px, #f9c967 16px 19px, transparent 19px 32px, #ed8167 32px 35px); filter: drop-shadow(0 0 3px #ffe18a); }
+        .christmas-offer-badge { flex: 0 0 54px; height: 54px; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 1px solid #ffdbbc; border-radius: 9px; background: linear-gradient(140deg, #c52336, #9b1325); color: #fff; }
+        .christmas-offer-badge strong { font: 800 23px/1.1 Arial, sans-serif; }
+        .christmas-offer-badge small { margin-top: 3px; font: 800 12px/1 Arial, sans-serif; }
+        .christmas-offer-hat { position: absolute; left: -4px; top: -15px; width: 49px; height: auto; pointer-events: none; }
+        .christmas-offer-details { display: flex; flex-direction: column; gap: 8px; white-space: nowrap; }
+        .christmas-offer-details > strong { color: #ffe18a; font: 700 14px/1.2 Arial, sans-serif; }
+        .christmas-offer-timer { color: #fff; font: 700 13px/1.2 monospace; font-variant-numeric: tabular-nums; }
+        .christmas-offer-tree { position: absolute; right: 5px; bottom: 6px; width: 73px; height: 104px; object-fit: contain; pointer-events: none; }
+        @media (max-width: 380px) { .christmas-offer-widget { bottom: 12px; left: 10px; transform: scale(.9); transform-origin: bottom left; } }
         .hnlp-overlay { position: fixed; inset: 0; z-index: 2147483647; display: flex; align-items: center; justify-content: center; padding: 24px; overflow-y: auto; background: rgba(7, 16, 29, .72); backdrop-filter: blur(7px); }
         .hnlp-modal { position: relative; isolation: isolate; container-type: inline-size; display: grid; grid-template-columns: 1.1fr 1fr; width: min(1100px, 100%); margin: auto; border-radius: 24px; background: #dcfff2; box-shadow: 0 22px 70px #07101d66; }
-        .hnlp-form-column { min-width: 0; padding: 28px; background: linear-gradient(135deg, #126b60, #1e5958); border-radius: 24px 0 0 24px; }
+        .hnlp-form-column { min-width: 0; padding: 28px; background: #fff; border-radius: 24px 0 0 24px; }
         .hnlp-art { display: flex; align-items: center; min-width: 0; overflow: hidden; border-radius: 0 24px 24px 0; }
         .hnlp-art img { display: block; width: 100%; height: auto; }
-        .hnlp-countdown { position: relative; margin: 0 0 20px; padding: 12px; border-radius: 10px; background: #ffffff; text-align: center; color: #000000; }
+        .hnlp-countdown { position: relative; margin: 0 0 20px; padding: 12px; border-radius: 10px; background: #f1f3f5; text-align: center; color: #000000; }
         .hnlp-countdown-label { display: block; margin-bottom: .35cqw; font: 700 .8cqw/1.2 Arial, sans-serif; letter-spacing: .12em; }
         .hnlp-countdown-digits { display: flex; align-items: center; justify-content: center; gap: .6cqw; }
         .hnlp-countdown-unit { display: flex; flex-direction: column; align-items: center; min-width: 3.5cqw; padding: .3cqw .5cqw; border: 1px solid #299081; border-radius: .5cqw; background: #ffffff; box-shadow: 0 2px 6px #0f113d22; }
         .hnlp-countdown-unit strong { color: #000000; font: 700 1.8cqw/1.05 'Courier New', monospace; font-variant-numeric: tabular-nums; }
         .hnlp-countdown-unit small { margin-top: .15cqw; color: #000000; font: 700 .6cqw/1.2 Arial, sans-serif; text-transform: uppercase; letter-spacing: .06em; }
         .hnlp-countdown-colon { font: 700 1.7cqw/1 monospace; }
-        .hnlp-content { position: relative; color: #ffffff; text-align: center; }
-        .hnlp-content h2 { margin: 0 0 1cqw; font: 400 2.5cqw/1.12 Georgia, 'Times New Roman', serif; letter-spacing: -.03cqw; color: #ffffff; text-wrap: balance; }
+        .hnlp-content { position: relative; color: #172033; text-align: center; }
+        .hnlp-content h2 { margin: 0 0 1cqw; font: 400 2.5cqw/1.12 Georgia, 'Times New Roman', serif; letter-spacing: -.03cqw; color: #172033; text-wrap: balance; }
         .hnlp-title-highlight { padding: 0 .15em; border-radius: .12em; background: linear-gradient(115deg, #299081, #1a8273 40%, #147d6e 85%); color: #ffffff; white-space: nowrap; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
-        .hnlp-copy { margin: 0 0 1.3cqw; color: #edf7f4; font: 400 1.1cqw/1.5 Arial, sans-serif; }
+        .hnlp-copy { margin: 0 0 1.3cqw; color: #172033; font: 400 1.1cqw/1.5 Arial, sans-serif; }
         .hnlp-copy strong { display: inline-block; padding: 2px 6px; border-radius: 4px; background: #ffe18a; color: #10163d; font-weight: 800; animation: hnlp-discount-blink 1.2s ease-in-out infinite; }
         @keyframes hnlp-discount-blink {
           0%, 100% { background: #ffe18a; color: #10163d; box-shadow: 0 0 0 transparent; }

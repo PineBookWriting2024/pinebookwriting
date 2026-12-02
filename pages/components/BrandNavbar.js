@@ -94,7 +94,7 @@ export default function BrandNavbar() {
                 <div className='brand-navbar-inner flex items-center justify-between w-full max-w-screen-xl mx-auto'>
                     <div className="brand-navbar-logo-slot">
                         <Link href="/" onClick={(e) => { e.preventDefault(); window.location.href = "/"; }} className="text-xl font-bold text-white">
-                            <Image className='logo' src={'/images/writing-logo.png'} width={200} height={80} alt="brand logo" loading="lazy" />
+                            <Image className='logo' src={'/images/christmas-logo.gif'} width={200} height={80} alt="brand logo" loading="lazy" />
                         </Link>
                     </div>
 

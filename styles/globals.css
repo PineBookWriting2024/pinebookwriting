@@ -6543,3 +6543,46 @@ h2 {
     overflow-wrap: anywhere;
   }
 }
+/* Christmas decorations for the home hero form. */
+.home-christmas-form .header-form-off-badge { pointer-events: none; right: -20px; top: -28px; z-index: 2; height: auto; }
+.home-christmas-form .christmas-cap-form { pointer-events: none; left: -50px; top: -45px; z-index: 2; height: auto; }
+.home-christmas-form > .text-start { padding-right: 42px; }
+.home-christmas-form-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 16px; }
+.home-christmas-art { position: relative; display: flex; align-items: flex-end; justify-content: center; pointer-events: none; }
+.home-christmas-art .christmas-banner-img { display: block; position: static; width: 100%; height: auto; object-fit: contain; }
+@media (max-width: 767px) {
+  .home-christmas-form .christmas-cap-form { left: -12px; top: -34px; width: 80px; }
+  .home-christmas-form .header-form-off-badge { right: -8px; top: -24px; width: 65px; }
+  .home-christmas-form-grid { grid-template-columns: minmax(0, 1fr); }
+  .home-christmas-art { display: none; }
+}
+
+.christmas-hero-snow {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.christmas-hero-snow span {
+  position: absolute;
+  top: -20px;
+  color: white;
+  animation: christmas-hero-fall linear infinite;
+}
+
+@keyframes christmas-hero-fall {
+  from {
+    transform: translate3d(0, -20px, 0);
+  }
+  to {
+    transform: translate3d(35px, 1100px, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .christmas-hero-snow span {
+    animation: none;
+  }
+}
